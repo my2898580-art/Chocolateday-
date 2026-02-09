@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Chocolate Day Paappu 🍫❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #4b1e1e, #2b0f0f);
+        color: #fff;
+        overflow: hidden;
+        text-align: center;
+    }
+
+    h1 {
+        margin-top: 60px;
+        font-size: 2.8rem;
+        color: #ffb6c1;
+    }
+
+    p {
+        font-size: 1.2rem;
+        max-width: 700px;
+        margin: 20px auto;
+        line-height: 1.6;
+    }
+
+    .card {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        padding: 30px;
+        margin: 40px auto;
+        width: 90%;
+        max-width: 500px;
+        box-shadow: 0 0 20px rgba(255,182,193,0.3);
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 1.1rem;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        margin: 15px;
+        transition: 0.3s;
+    }
+
+    #yesBtn {
+        background: #ff4d6d;
+        color: white;
+    }
+
+    #noBtn {
+        background: #444;
+        color: white;
+        position: absolute;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .floating {
+        position: absolute;
+        animation: float 6s infinite linear;
+        opacity: 0.8;
+        font-size: 24px;
+    }
+
+    @keyframes float {
+        from { transform: translateY(100vh); }
+        to { transform: translateY(-10vh); }
+    }
+
+    footer {
+        position: fixed;
+        bottom: 10px;
+        width: 100%;
+        font-size: 0.9rem;
+        color: #ffc0cb;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Happy Chocolate Day, Paappu 🍫❤️</h1>
+
+<div class="card">
+    <p>
+        Hey Paappu 😌  
+        If love had a flavor, it would taste like chocolate…  
+        sweet, addictive, and impossible to resist — just like **you**.
+    </p>
+
+    <p>
+        Today is Chocolate Day,  
+        and I just want you to know  
+        you melt my heart faster than chocolate melts in my hand 🫠🍫
+    </p>
+
+    <p>
+        So tell me honestly…
+    </p>
+
+    <h2>Will you accept my chocolate & my heart? 😏❤️</h2>
+
+    <button id="yesBtn">YES 💖</button>
+    <button id="noBtn">NO 🙈</button>
+</div>
+
+<div id="success" class="card hidden">
+    <h2>YAYYYY 😍🍫</h2>
+    <p>
+        Paappu, you just made my heart do a happy dance 💃❤️  
+        This chocolate is officially yours forever.
+    </p>
+    <p>
+        Love,  
+        <strong>Yazee 💕</strong>
+    </p>
+</div>
+
+<footer>
+    Made with 🍫 & ❤️ by Yazee
+</footer>
+
+<script>
+    // Floating hearts & chocolates
+    const emojis = ["🍫", "❤️", "🍩", "💖", "🍪"];
+    setInterval(() => {
+        const span = document.createElement("span");
+        span.className = "floating";
+        span.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+        span.style.left = Math.random() * 100 + "vw";
+        span.style.animationDuration = (4 + Math.random() * 4) + "s";
+        document.body.appendChild(span);
+        setTimeout(() => span.remove(), 8000);
+    }, 500);
+
+    // NO button runs away
+    const noBtn = document.getElementById("noBtn");
+    noBtn.addEventListener("mouseover", () => {
+        noBtn.style.left = Math.random() * 80 + "vw";
+        noBtn.style.top = Math.random() * 80 + "vh";
+    });
+
+    // YES button confetti
+    const yesBtn = document.getElementById("yesBtn");
+    const success = document.getElementById("success");
+
+    yesBtn.addEventListener("click", () => {
+        document.querySelector(".card").classList.add("hidden");
+        success.classList.remove("hidden");
+        launchConfetti();
+    });
+
+    function launchConfetti() {
+        for (let i = 0; i < 150; i++) {
+            const confetti = document.createElement("div");
+            confetti.innerText = "🍫";
+            confetti.style.position = "absolute";
+            confetti.style.left = Math.random() * 100 + "vw";
+            confetti.style.top = "-10px";
+            confetti.style.fontSize = "20px";
+            confetti.style.animation = "fall 3s linear";
+            document.body.appendChild(confetti);
+
+            setTimeout(() => confetti.remove(), 3000);
+        }
+    }
+
+    const style = document.createElement('style');
+    style.innerHTML = `
+        @keyframes fall {
+            to { transform: translateY(110vh); }
+        }
+    `;
+    document.head.appendChild(style);
+</script>
+
+</body>
+</html>
